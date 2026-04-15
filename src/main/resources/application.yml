@@ -1,5 +1,5 @@
 server:
-  port: 8889
+  port: 8080
 
 spring:
   profiles:
@@ -35,15 +35,15 @@ spring:
     maxWait: 60000
     minEvictableIdleTimeMillis: 300000
     minIdle: 5
-    password: xxxxx
+    password: PayPro@2026Secure
     poolPreparedStatements: true
     testOnBorrow: false
     testOnReturn: false
     testWhileIdle: true
     timeBetweenEvictionRunsMillis: 60000
     type: com.alibaba.druid.pool.DruidDataSource
-    url: jdbc:mysql://127.0.0.1:8001/paypro?useSSL=false&characterEncoding=utf-8
-    username: root
+    url: jdbc:mysql://127.0.0.1:3306/paypro?useSSL=false&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: paypro
     validationQuery: SELECT 1 FROM DUAL
   redis:
     database: 1
@@ -77,7 +77,7 @@ paypro:
   indexTitle: PayPro个人收款系统 # 网站首页标题
   name: codewendao # 支付宝免备注昵称
   title: PayPro个人收款系统 # 邮件标题
-  site: http://localhost:8889 # 生成邮件里操作的url地址和支付宝免备注需要
+  site: https://agent-token.top # 生成邮件里操作的url地址和支付宝免备注需要
   mobile: xxxxxx # 支付宝免备注需要，填写你支付宝的手机号
   email:
     receiver: 958625993@qq.com
@@ -95,28 +95,28 @@ paypro:
     - id: 'alipay'
       name: '支付宝支付'
       description: '免输备注，手动收款'
-      icon: '🔵'
+      icon: 'blue'
       status: true
       allow-night: false
       use-local-qr-code: false
     - id: 'wechat'
       name: '微信支付'
       description: '需备注，自动确认收款'
-      icon: '🟢'
+      icon: 'green'
       status: true
       allow-night: true
       use-local-qr-code: true
     - id: 'wechat_zs'
       name: '微信赞赏码支付'
       description: '需备注，自动确认收款'
-      icon: '🟢'
+      icon: 'green'
       status: true
       allow-night: false
       use-local-qr-code: true
     - id: 'alipay_dmf'
       name: '支付宝当面付'
       description: '支付宝官方产品，无需营业执照，免备注自动收款'
-      icon: '🔵'
+      icon: 'blue'
       status: true
       allow-night: true
       use-local-qr-code: false
